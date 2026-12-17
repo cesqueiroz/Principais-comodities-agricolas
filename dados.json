@@ -184,7 +184,7 @@
             "mapa-export-nov",
             "comexstat"
           ],
-          "metodo": "Volume exportado de açúcar bruto (VHP) no ano civil até novembro. A nota do MAPA não traz o refinado, que acrescentaria alguns milhões de toneladas; a rotina automática soma bruto e refinado pelo Comex Stat (NCM 1701.13, 1701.14 e 1701.99)."
+          "metodo": "Açúcar de cana exportado no ano civil até o último mês publicado, bruto (VHP) e refinado somados (NCM 1701.13, 1701.14 e 1701.99). Em jan–nov/2026 o bruto sozinho somou 23,3 milhões de t, pela nota do MAPA."
         },
         "exportado_pct": {
           "valor": 62.7,
@@ -195,7 +195,7 @@
             "mapa-export-nov",
             "conab-cana"
           ],
-          "metodo": "23,3 milhões de t ÷ 42,9 milhões de t. Os períodos não coincidem (ano civil × ano-safra), faltam dezembro e o açúcar refinado, por isso o percentual real é maior."
+          "metodo": "26.869.822 t exportadas em jan–nov/2026 ÷ 42.886.619 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior."
         }
       }
     },
@@ -451,7 +451,7 @@
             "mapa-export-nov",
             "conab-graos"
           ],
-          "metodo": "110,4 milhões de t ÷ 180,4 milhões de t. Falta dezembro, mês de embarques baixos para a soja.",
+          "metodo": "110.361.690 t exportadas em jan–nov/2026 ÷ 180.406.600 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior.",
           "alt": [
             {
               "rotulo": "Projeção Conab 2026/27 (114,9 ÷ 181,6 milhões de t)",
@@ -599,7 +599,7 @@
             "mapa-export-nov",
             "conab-graos"
           ],
-          "metodo": "32,2 milhões de t ÷ 144,5 milhões de t.",
+          "metodo": "32.229.467 t exportadas em jan–nov/2026 ÷ 144.453.100 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior.",
           "alt": [
             {
               "rotulo": "Projeção Conab 2026/27 (43,0 ÷ 147,6 milhões de t)",
@@ -753,7 +753,7 @@
             "mapa-export-nov",
             "conab-graos"
           ],
-          "metodo": "3,0 milhões de t ÷ 4,15 milhões de t. Pelo balanço da Conab (ano comercial), a razão é de 82,5%.",
+          "metodo": "2.987.029 t exportadas em jan–nov/2026 ÷ 4.145.300 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior.",
           "alt": [
             {
               "rotulo": "Balanço Conab 2025/26 (3,418 ÷ 4,145 milhões de t)",
@@ -886,7 +886,7 @@
             "mapa-export-nov",
             "conab-cafe"
           ],
-          "metodo": "2,1 milhões de t ÷ 4,06 milhões de t. Faltam dezembro, o solúvel e o torrado."
+          "metodo": "2.054.832 t exportadas em jan–nov/2026 ÷ 4.056.000 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior."
         }
       }
     },
@@ -909,7 +909,8 @@
             "20091200",
             "20091900"
           ],
-          "denominador": null
+          "denominador": null,
+          "rotulo": "Suco de laranja exportado em peso físico, todos os tipos (inclui o não concentrado),"
         }
       },
       "indicadores": {
@@ -988,7 +989,7 @@
           "alt": [
             {
               "chave": "comex",
-              "rotulo": "Peso exportado Jan–nov/2026, NCM 20091100, 20091200, 20091900 (Comex Stat)",
+              "rotulo": "Suco de laranja exportado em peso físico, todos os tipos (inclui o não concentrado), jan–nov/2026, NCM 20091100, 20091200, 20091900 (Comex Stat)",
               "valor": 2090698.5,
               "unidade": "t",
               "status": "parcial"
@@ -1029,7 +1030,8 @@
             "18040000",
             "18050000"
           ],
-          "denominador": null
+          "denominador": null,
+          "rotulo": "Amêndoa e derivados exportados em peso físico,"
         }
       },
       "indicadores": {
@@ -1095,7 +1097,7 @@
           "alt": [
             {
               "chave": "comex",
-              "rotulo": "Peso exportado Jan–nov/2026, NCM 18010000, 18031000, 18032000, 18040000, 18050000 (Comex Stat)",
+              "rotulo": "Amêndoa e derivados exportados em peso físico, jan–nov/2026, NCM 18010000, 18031000, 18032000, 18040000, 18050000 (Comex Stat)",
               "valor": 58140.2,
               "unidade": "t",
               "status": "parcial"
@@ -1194,7 +1196,7 @@
             "lima-uf",
             "comexstat"
           ],
-          "metodo": "Soma de São Paulo (96,3 mil t) e Bahia (43,6 mil t) para a Europa, que recebe cerca de 97% das limas exportadas. A rotina automática troca este número pelo total nacional da NCM 0805.50.00."
+          "metodo": "Limas e limões frescos exportados pelo Brasil para todos os destinos (NCM 0805.50.00), no ano civil até o último mês publicado. A Europa recebe cerca de 97%; em jan–nov/2026, São Paulo e Bahia embarcaram 139,9 mil t para lá."
         },
         "exportado_pct": {
           "valor": 9.4,
@@ -1205,7 +1207,7 @@
             "lima-uf",
             "ibge-pam"
           ],
-          "metodo": "139,9 mil t ÷ 1,86 milhão de t. Indicativo: compara exportação de 2026 com a produção de 2025, última disponível."
+          "metodo": "175.140 t exportadas em jan–nov/2026 ÷ 1.855.085 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior."
         }
       }
     },
@@ -1314,7 +1316,7 @@
             "radar-borracha",
             "ibge-pam"
           ],
-          "metodo": "11,5 mil t ÷ (489.911 t de coágulo × 0,53). Indicativo: anos diferentes e conversão aproximada."
+          "metodo": "11.480 t exportadas em jan–nov/2026 ÷ 489.911 t de produção × 0,53 (borracha seca). Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior."
         }
       }
     }

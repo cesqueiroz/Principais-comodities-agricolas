@@ -58,6 +58,10 @@ def num(v):
         return None
 
 
+def br(x):
+    return f"{x:,.0f}".replace(",", ".")
+
+
 def ler_ibge(js):
     periodo, por_cat = None, {}
     for var in js or []:
@@ -180,13 +184,18 @@ def atualizar_comex(d, msgs):
             ind["exportado_t"].update(valor=t, status=st, ref=f"{periodo} · Secex/Comex Stat (NCM {ncms})")
             base = ind["volume"]["valor"] * cfg.get("fator", 1)
             pct = round(t / base * 100, 1)
-            ind["exportado_pct"].update(valor=pct, ref=f"{periodo} ÷ produção ({ind['volume']['ref']})")
+            conv = f" × {str(cfg['fator']).replace('.', ',')} (borracha seca)" if cfg.get("fator") else ""
+            ind["exportado_pct"].update(
+                valor=pct, ref=f"{periodo} ÷ produção ({ind['volume']['ref']})",
+                metodo=(f"{br(t)} t exportadas em {periodo.lower()} ÷ {br(ind['volume']['valor'])} t de produção{conv}. "
+                        "Exportação no ano civil comparada à produção do ano de referência da linha; "
+                        "enquanto o ano não fecha, o percentual final tende a ser maior."))
             if ind["exportado_pct"].get("status") not in ("estimativa",):
                 ind["exportado_pct"]["status"] = st
         else:
             alt = ind["exportado_t"].setdefault("alt", [])
             alt[:] = [a for a in alt if a.get("chave") != "comex"]
-            alt.append({"chave": "comex", "rotulo": f"Peso exportado {periodo}, NCM {ncms} (Comex Stat)",
+            alt.append({"chave": "comex", "rotulo": f"{cfg.get('rotulo', 'Peso exportado')} {periodo.lower()}, NCM {ncms} (Comex Stat)",
                         "valor": t, "unidade": "t", "status": st})
     return f"{ano}-{mes:02d}"
 
