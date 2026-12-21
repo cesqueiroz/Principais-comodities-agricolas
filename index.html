@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Principais commodities agrícolas do Brasil — 2026</title>
 <meta name="description" content="Área plantada, produtividade, preço, produção e exportação de dez culturas do agro brasileiro em 2026, com fontes oficiais.">
+<script>
+/* Celular: abre a versão própria (celular.html), a menos que a pessoa tenha escolhido a versão completa. */
+(function(){try{
+  var q=location.search, pref=null;
+  try{pref=localStorage.getItem("painel-versao");}catch(e){}
+  if(/[?&]versao=desktop/.test(q)){try{localStorage.setItem("painel-versao","desktop");}catch(e){} return;}
+  if(/[?&]versao=celular/.test(q)){location.replace("celular.html");return;}
+  if(pref==="desktop")return;
+  var pequeno=window.matchMedia&&matchMedia("(max-width: 700px)").matches&&matchMedia("(pointer: coarse)").matches;
+  if(pequeno)location.replace("celular.html"+location.hash);
+}catch(e){}})();
+</script>
 <style>
 :root{
   --bg:#f7f7f5;--surface:#ffffff;--surface-2:#f0f0ec;--text:#1d1d1b;--text-2:#55554f;--muted:#76766f;--border:#dcdcd5;
@@ -118,6 +130,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
   <p class="sub">Brasil · ano agrícola e comercial de 2026 · dez culturas e produtos, em toneladas e hectares</p>
   <div class="bar-top">
     <button class="btn" id="btn-atualizar" type="button">Atualizar números</button>
+    <a href="celular.html" id="link-celular" class="btn-sec" style="text-decoration:none">Versão para celular</a>
     <span class="status-line" id="ultima">Carregando…</span>
   </div>
   <p id="msg" role="status" aria-live="polite"></p>
@@ -449,6 +462,7 @@ $("corpo").addEventListener("click",function(e){
   var nb=document.querySelector('.det-btn[data-id="'+id+'"]');if(nb)nb.focus();
 });
 $("btn-atualizar").addEventListener("click",atualizar);
+$("link-celular").addEventListener("click",function(){try{localStorage.setItem("painel-versao","celular");}catch(e){}});
 
 /* início: tenta o arquivo publicado; se não houver, usa a cópia embutida */
 var emb=embutidos();

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Commodities BR">
+<title>Commodities agrícolas do Brasil — 2026 (celular)</title>
+<meta name="description" content="Versão para celular do painel das dez principais commodities agrícolas do Brasil em 2026: preço, área, produção e exportação.">
+<style>
+:root{
+  --bg:#f4f4f1;--surface:#ffffff;--surface-2:#efefea;--text:#1d1d1b;--text-2:#55554f;--muted:#76766f;--border:#dcdcd5;
+  --accent:#1f6f5c;--accent-2:#e6f2ee;--bar:#2f8a73;
+  --b-fechado:#1f6f43;--b-fechado-bg:#e3f3e8;--b-estimativa:#8a5a00;--b-estimativa-bg:#fbf0d9;
+  --b-projecao:#5b3fa0;--b-projecao-bg:#eee8fa;--b-parcial:#1b5e9e;--b-parcial-bg:#e2eefa;
+  --b-defasado:#8c3b2f;--b-defasado-bg:#f8e6e2;--b-lacuna:#5f5f58;--b-lacuna-bg:#ecece7;
+  --b-nao-aplica:#5f5f58;--b-nao-aplica-bg:#f1f1ed;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121211;--surface:#1f1f1c;--surface-2:#2a2a26;--text:#ededea;--text-2:#c3c3bc;--muted:#9a9a92;--border:#3a3a35;
+  --accent:#5cc4a6;--accent-2:#1d3a32;--bar:#4fb497;
+  --b-fechado:#8fdcab;--b-fechado-bg:#1d3527;--b-estimativa:#f0c36b;--b-estimativa-bg:#3a2e14;--b-projecao:#c4b1f5;--b-projecao-bg:#2e2645;
+  --b-parcial:#93c3f2;--b-parcial-bg:#1a2d42;--b-defasado:#f2a597;--b-defasado-bg:#43231e;--b-lacuna:#c9c9c1;--b-lacuna-bg:#2d2d29;--b-nao-aplica:#bdbdb5;--b-nao-aplica-bg:#262623}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--accent)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* topo fixo */
+.topo{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--border)}
+.topo-l1{display:flex;align-items:center;gap:10px}
+.topo h1{font-size:1.08rem;line-height:1.2;margin:0;flex:1}
+.topo h1 small{display:block;font-size:.74rem;font-weight:400;color:var(--muted)}
+@media (max-height:700px){.topo h1 small{display:none}}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:600;font-size:.88rem;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+@media (prefers-color-scheme:dark){.btn{color:#0d201b}}
+.btn[disabled]{opacity:.6}
+.btn svg{width:16px;height:16px}
+.btn.girando svg{animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:.86rem;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#0d201b}}
+.linha-ordem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;font-size:.82rem;color:var(--text-2)}
+.linha-ordem select{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:.86rem;max-width:64vw;width:auto}
+
+main{padding:12px 12px 24px;max-width:640px;margin:0 auto}
+#estado{font-size:.8rem;color:var(--text-2);margin:0 2px 10px}
+#msg{font-size:.84rem;margin:0 2px 10px}
+#msg:empty{display:none}
+#msg.erro{color:var(--b-defasado)} #msg.ok{color:var(--b-fechado)}
+
+/* cartões */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.card-top{padding:14px 14px 10px}
+.c-nome{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.c-nome h2{font-size:1.1rem;margin:0}
+.c-grupo{font-size:.74rem;color:var(--muted);white-space:nowrap}
+.preco{margin-top:8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.preco .v{font-size:1.55rem;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.preco .u{font-size:.86rem;color:var(--text-2)}
+.preco .kg{font-size:.76rem;color:var(--muted);width:100%}
+.ref{font-size:.74rem;color:var(--muted);margin-top:2px}
+.badge{display:inline-block;font-size:.7rem;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.b-fechado{color:var(--b-fechado);background:var(--b-fechado-bg)} .b-estimativa{color:var(--b-estimativa);background:var(--b-estimativa-bg)}
+.b-projecao{color:var(--b-projecao);background:var(--b-projecao-bg)} .b-parcial{color:var(--b-parcial);background:var(--b-parcial-bg)}
+.b-defasado{color:var(--b-defasado);background:var(--b-defasado-bg)} .b-lacuna{color:var(--b-lacuna);background:var(--b-lacuna-bg)}
+.b-nao-aplica{color:var(--b-nao-aplica);background:var(--b-nao-aplica-bg)}
+.grade{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)}
+.m{padding:10px 14px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-width:0}
+.m:nth-child(2n){border-right:0}
+.grade>.m:last-child{border-bottom:0}
+.m .l{font-size:.72rem;color:var(--text-2);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.m .v{font-size:1.02rem;font-weight:650;font-variant-numeric:tabular-nums;margin-top:2px}
+.m .v.txt{font-weight:500;font-size:.9rem}
+.m .u{font-size:.76rem;color:var(--text-2);font-weight:400}
+.m .b{margin-top:3px}
+.pct{grid-column:1/-1;border-right:0}
+.pctbar{height:8px;background:var(--surface-2);border-radius:4px;margin-top:6px;overflow:hidden}
+.pctbar span{display:block;height:100%;background:var(--bar);border-radius:4px}
+details.det{border-top:1px solid var(--border)}
+details.det summary{list-style:none;padding:12px 14px;font-size:.88rem;font-weight:600;color:var(--accent);display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details.det summary::-webkit-details-marker{display:none}
+details.det summary::after{content:"＋";font-weight:400}
+details.det[open] summary::after{content:"－"}
+.det-corpo{padding:0 14px 14px;font-size:.86rem;color:var(--text-2)}
+.det-corpo .nota{margin:0 0 10px;color:var(--text)}
+.det-corpo h3{font-size:.86rem;color:var(--text);margin:12px 0 3px}
+.det-corpo p{margin:0 0 5px}
+.det-corpo ul{margin:3px 0 6px;padding-left:18px}
+.det-corpo li{margin-bottom:3px}
+.det-corpo a{word-break:break-word}
+.vazio{text-align:center;color:var(--text-2);padding:30px 10px}
+
+.bloco{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin:16px 0 12px}
+.bloco summary{padding:14px;font-weight:600;list-style:none;min-height:48px;display:flex;justify-content:space-between}
+.bloco summary::-webkit-details-marker{display:none}
+.bloco summary::after{content:"＋";font-weight:400;color:var(--accent)}
+.bloco[open] summary::after{content:"－"}
+.bloco .in{padding:0 14px 14px;font-size:.86rem;color:var(--text-2)}
+.bloco ol{padding-left:18px;margin:0} .bloco li{margin-bottom:6px;word-break:break-word}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 10px}
+.rodape{text-align:center;font-size:.78rem;color:var(--muted);padding:6px 16px 26px}
+.rodape a{display:inline-block;padding:10px 4px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-l1">
+    <h1>Commodities agrícolas do Brasil<small>2026 · dez culturas · toneladas e hectares</small></h1>
+    <button class="btn" id="btn-atualizar" type="button" aria-describedby="estado">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+      <span>Atualizar</span>
+    </button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por grupo"></div>
+  <div class="linha-ordem">
+    <span id="contagem" aria-live="polite"></span>
+    <label><span class="sr-only">Ordenar por</span>
+      <select id="ordem">
+        <option value="ordem:asc">Ordem padrão</option>
+        <option value="precoKg:desc">Maior preço por kg</option>
+        <option value="volume:desc">Maior produção</option>
+        <option value="area:desc">Maior área</option>
+        <option value="exportado_t:desc">Maior volume exportado</option>
+        <option value="exportado_pct:desc">Maior % exportado</option>
+        <option value="nome:asc">Nome (A–Z)</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <p id="estado">Carregando…</p>
+  <p id="msg" role="status"></p>
+  <div id="lista"></div>
+
+  <details class="bloco">
+    <summary>Como ler os números</summary>
+    <div class="in">
+      <div class="legenda" id="legenda"></div>
+      <p><strong>Ano de referência.</strong> Soja, milho e algodão: safra 2025/26, colhida em 2026. Cana e açúcar: safra 2026/27 (abril a março). Café: safra 2026. Laranja e cacau: IBGE, ano civil. Limão e seringueira: último dado oficial fechado é de 2025 (PAM/IBGE).</p>
+      <p><strong>Exportação.</strong> Em toneladas (peso líquido), não em US$. Com o ano civil em aberto, vale janeiro até o último mês publicado (selo "parcial").</p>
+      <p><strong>Açúcar e cana.</strong> Não some os volumes: o açúcar sai da cana, junto com o etanol.</p>
+      <p><strong>Atualizar.</strong> Recarrega a última versão gravada pela rotina automática (preços CEPEA e Agrolink, exportações Comex Stat, de segunda a sexta às 19h17) e consulta o IBGE ao vivo. ATR da cana e borracha são mensais e atualizados à mão.</p>
+    </div>
+  </details>
+  <details class="bloco">
+    <summary>Todas as fontes</summary>
+    <div class="in"><ol id="fontes"></ol></div>
+  </details>
+</main>
+<footer class="rodape">
+  <a href="index.html?versao=desktop" id="link-desktop">Ver versão completa (tabela)</a><br>
+  CQ Consulting · São Paulo - Brasil<br>Dados públicos de Conab, IBGE, MAPA/Secex, CEPEA, Agrolink, CitrusBR e Fundecitrus. Confira cada número na fonte antes de usá-lo em negociação.
+</footer>
+
+<!-- Cópia dos dados para abrir o arquivo direto do computador. Gerada a partir de dados.json. -->
+<script id="dados-embutidos" type="application/json">
+/*DADOS_INICIO*/{"versao":1,"titulo":"Principais commodities agrícolas do Brasil — 2026","atualizado_em":"2026-12-21T15:53:37-03:00","atualizado_por":"rotina automática (IBGE, Comex Stat, CEPEA e Agrolink)","automatico":{"ultima_execucao":"2026-12-21T15:53:37-03:00","ibge":{"6588":"202611","1613":"2025"},"comex":"2026-11","mensagens":[],"precos":["acucar","soja","milho","algodao","cafe","laranja","cacau","limao"]},"fontes":{"conab-graos":{"nome":"Conab – Acompanhamento da Safra Brasileira de Grãos, safra 2026/27, 3º levantamento (dez/2026)","url":"https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-graos/boletim-da-safra-de-graos/3o-levantamento-safra-2026-27/e-book_boletim-de-safras-3o-levantamento_2026.pdf"},"conab-graos-agrolink":{"nome":"Agrolink – resumo do 3º levantamento Conab 2026/27 (15/12/2026), exportações projetadas de soja e milho","url":"https://www.agrolink.com.br/noticias/producao-brasileira-de-graos-deve-registrar-365-3-milhoes-de-toneladas-no-ciclo-2026-27--segundo-a-conab_522373.html"},"conab-cana":{"nome":"Conab – Safra de cana-de-açúcar 2026/27, 2º levantamento (20/08/2026), via CNN Brasil","url":"https://www.cnnbrasil.com.br/agro/conab-projeta-queda-na-producao-de-acucar-e-alta-no-etanol/"},"faesp-cana":{"nome":"FAESP – tabela do 2º levantamento Conab de cana 2026/27 (área, cana e açúcar)","url":"https://faespsenar.com.br/wp-content/uploads/2026/08/2026.08-2o-Levantamento-da-safra-de-cana-de-acucar_compressed.pdf"},"conab-cafe":{"nome":"Conab – Safra de café 2026, 3º levantamento (24/09/2026)","url":"https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-cafe/3o-levantamento-de-cafe-safra-2026/boletim-de-safras-cafe-set_26.pdf"},"conab-cafe-resumo":{"nome":"Agência Gov – produção de café estimada em 67,6 milhões de sacas (24/09/2026)","url":"https://agenciagov.ebc.com.br/noticias/202609/producao-de-cafe-e-estimada-em-67-6-milhoes-de-sacas-influenciada-por-bienalidade-positiva-em-2026"},"ibge-lspa":{"nome":"IBGE – LSPA, tabela SIDRA 6588, referência novembro/2026","url":"https://servicodados.ibge.gov.br/api/v3/agregados/6588/periodos/202611/variaveis/109|216|35|36?localidades=N1[all]&classificacao=48[39429,39453,39454,39455,39456,39463,39441,39442,39443]"},"ibge-lspa-noticia":{"nome":"Compre Rural – IBGE, estimativa de novembro/2026 para a safra 2026 (15/12/2026)","url":"https://comprerural.com/ibge-preve-safra-de-3489-milhoes-de-toneladas-para-2027-queda-de-20-frente-a-2026/"},"ibge-pam":{"nome":"IBGE – PAM, tabela SIDRA 1613 (lavouras permanentes), ano 2025","url":"https://servicodados.ibge.gov.br/api/v3/agregados/1613/periodos/2025/variaveis/2313|216|214|112?localidades=N1[all]&classificacao=82[2734,2721]"},"mapa-export-nov":{"nome":"MAPA – Nota da balança comercial do agronegócio, novembro/2026 (dados Secex)","url":"https://www.gov.br/agricultura/pt-br/assuntos/relacoes-internacionais/Notaimprensa11_2026.pdf"},"comexstat":{"nome":"Comex Stat/MDIC – exportações por NCM (peso líquido)","url":"https://comexstat.mdic.gov.br/pt/geral"},"cepea-soja":{"nome":"CEPEA/Esalq – indicadores de soja (18/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)","url":"https://www.cepea.org.br/br/indicador/soja.aspx"},"agrolink-cacau":{"nome":"Agrolink – cacau, arroba, praças da Bahia (21/12/2026)","url":"https://www.agrolink.com.br/cotacoes/cacau-1/ba"},"agrolink-limao":{"nome":"Agrolink – lima ácida tahiti, caixa 27 kg, praças de SP (21/12/2026)","url":"https://www.agrolink.com.br/cotacoes/lima-acida-tahiti-cx-27kg"},"atr":{"nome":"Compre Rural – ATR de outubro/2026 e acumulado da safra (03/11/2026)","url":"https://comprerural.com/preco-do-atr-sobe-pelo-segundo-mes-seguido-e-anima-produtores-de-cana/"},"citrusbr-export":{"nome":"CitrusBR/Secex – exportações de suco de laranja na safra 2025/26 (via Canal Rural, 07/07/2026)","url":"https://www.canalrural.com.br/agricultura/laranja/exportacoes-de-suco-de-laranja-fecham-safra-estaveis-mas-receita-cai-30-com-recuo-da-demanda/"},"citrusbr-estoques":{"nome":"CitrusBR – produção de suco e estoques em 30/06/2026 (via Revista Cultivar)","url":"https://revistacultivar.com.br/noticias/estoques-de-suco-de-laranja-aumentam-161-9-em-2026"},"fundecitrus":{"nome":"Fundecitrus – safra 2026/27 do cinturão citrícola, 267,45 milhões de caixas (via Forbes, 10/12/2026)","url":"https://forbes.com.br/forbes-agro/2026/12/fundecitrus-eleva-em-48-projecao-da-safra-de-laranja-para-26745-milhoes-de-caixas/"},"radar-borracha":{"nome":"Radar da Borracha (CQ Consulting) – IEA-SP, referência GEB-10 SP, CNA/IEA e Comex Stat NCM 4001.22.00","url":null},"lima-uf":{"nome":"Painel Lima Tahiti por UF (CQ Consulting) – Comex Stat NCM 0805.50.00, jan–nov/2026","url":null},"cepea-acucar":{"nome":"CEPEA/Esalq – indicadores de açúcar (18/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)","url":"https://www.cepea.org.br/br/indicador/acucar.aspx"},"cepea-milho":{"nome":"CEPEA/Esalq – indicadores de milho (18/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)","url":"https://www.cepea.org.br/br/indicador/milho.aspx"},"cepea-algodao":{"nome":"CEPEA/Esalq – indicadores de algodão (18/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)","url":"https://www.cepea.org.br/br/indicador/algodao.aspx"},"cepea-cafe":{"nome":"CEPEA/Esalq – indicadores de café (18/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)","url":"https://www.cepea.org.br/br/indicador/cafe.aspx"},"cepea-citros":{"nome":"CEPEA/Esalq – indicadores de citros (18/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)","url":"https://www.cepea.org.br/br/indicador/citros.aspx"}},"culturas":[{"id":"acucar","nome":"Açúcar","grupo":"Cana e derivados","nota":"Produto industrial da cana. Não tem área própria e seu volume não se soma ao da cana: o mesmo canavial gera açúcar e etanol, em proporção (mix) que muda a cada safra.","auto":{"comex":{"ncm":["17011400","17011300","17019900"],"denominador":"volume"}},"indicadores":{"area":{"valor":null,"unidade":"ha","status":"nao-aplica","ref":"—","fontes":["conab-cana"],"texto":"Usa a área da cana","metodo":"Não se aplica. A área que produz o açúcar é a da cana-de-açúcar; atribuir área ao açúcar seria contagem dupla."},"produtividade":{"valor":null,"unidade":"kg/ha","status":"nao-aplica","ref":"—","fontes":["conab-cana"],"texto":"Depende do mix","metodo":"Não se aplica diretamente: o açúcar por hectare depende do ATR e da divisão açúcar/etanol de cada usina."},"preco":{"valor":139.78,"unidade":"R$/sc 50 kg","porKg":2.7956,"status":"fechado","ref":"18/12/2026 · Indicador CEPEA açúcar cristal, São Paulo","fontes":["cepea-acucar"],"metodo":"Preço diário do açúcar cristal branco posto em São Paulo, saca de 50 kg, com ICMS (7%). Lido automaticamente no site do CEPEA.","alt":[{"rotulo":"Indicador CEPEA açúcar cristal, Santos (FOB), 18/12/2026","valor":135.76,"unidade":"R$/sc 50 kg","status":"fechado"}]},"volume":{"valor":42886619,"unidade":"t","status":"estimativa","ref":"Safra 2026/27 (abr/26–mar/27) · Conab, 2º lev., ago/2026","fontes":["conab-cana","faesp-cana"],"metodo":"Produção de açúcar estimada pela Conab para a safra 2026/27, ainda em moagem. É o último levantamento localizado; o próximo pode revisar o número."},"exportado_t":{"valor":26869821.8,"unidade":"t","status":"parcial","ref":"Jan–nov/2026 · Secex/Comex Stat (NCM 17011400, 17011300, 17019900)","fontes":["mapa-export-nov","comexstat"],"metodo":"Açúcar de cana exportado no ano civil até o último mês publicado, bruto (VHP) e refinado somados (NCM 1701.13, 1701.14 e 1701.99). Em jan–nov/2026 o bruto sozinho somou 23,3 milhões de t, pela nota do MAPA."},"exportado_pct":{"valor":62.7,"unidade":"%","status":"parcial","ref":"Jan–nov/2026 ÷ produção (Safra 2026/27 (abr/26–mar/27) · Conab, 2º lev., ago/2026)","fontes":["mapa-export-nov","conab-cana"],"metodo":"26.869.822 t exportadas em jan–nov/2026 ÷ 42.886.619 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior."}}},{"id":"cana","nome":"Cana-de-açúcar","grupo":"Cana e derivados","nota":"Matéria-prima do açúcar e do etanol. A Conab trabalha no ano-safra (abril a março) e o IBGE no ano civil, por isso os números diferem.","auto":{"ibge":{"tabela":"6588","categorias":["39456"],"modo":"alternativo"}},"indicadores":{"area":{"valor":9052444,"unidade":"ha","status":"estimativa","ref":"Safra 2026/27 · área colhida (em produção) · Conab, 2º lev., ago/2026","fontes":["conab-cana","faesp-cana"],"metodo":"A Conab publica a área colhida, que é a área produtiva. Sua 'área plantada' mede só o plantio novo do ciclo. A área plantada total do IBGE aparece em Detalhes.","alt":[{"chave":"ibge-area","rotulo":"IBGE LSPA nov/2026 (ano civil), área plantada (IBGE LSPA nov/2026)","valor":9634446,"unidade":"ha","status":"estimativa"}]},"produtividade":{"valor":77905,"unidade":"kg/ha","status":"estimativa","ref":"Safra 2026/27 · Conab, 2º lev., ago/2026","fontes":["conab-cana"],"metodo":"Produtividade média nacional publicada pela Conab (77,9 t/ha).","alt":[{"chave":"ibge-produtividade","rotulo":"IBGE LSPA nov/2026 (IBGE LSPA nov/2026)","valor":76803,"unidade":"kg/ha","status":"estimativa"}]},"preco":{"valor":1.013,"unidade":"R$/kg de ATR","porKg":0.1287,"status":"estimativa","ref":"Outubro/2026 · ATR mensal (acumulado da safra: R$ 0,91/kg)","fontes":["atr"],"metodo":"A cana é paga por quilo de ATR (açúcares totais recuperáveis). Valor mensal de outubro/2026 em fonte secundária; o acumulado da safra só fecha em março. O valor por kg de cana supõe cerca de 127 kg de ATR por tonelada."},"volume":{"valor":705232650,"unidade":"t","status":"estimativa","ref":"Safra 2026/27 · Conab, 2º lev., ago/2026","fontes":["conab-cana","faesp-cana"],"metodo":"Produção de cana estimada para o ciclo 2026/27. Não somar com o volume de açúcar.","alt":[{"chave":"ibge-volume","rotulo":"IBGE LSPA nov/2026 (ano civil) (IBGE LSPA nov/2026)","valor":738998777,"unidade":"t","status":"estimativa"}]},"exportado_t":{"valor":null,"unidade":"t","status":"nao-aplica","ref":"—","fontes":["conab-cana"],"texto":"Sai como açúcar/etanol","metodo":"A cana não é exportada in natura. O destino externo se mede pelo açúcar (linha acima) e pelo etanol."},"exportado_pct":{"valor":null,"unidade":"%","status":"nao-aplica","ref":"—","fontes":["conab-cana"],"texto":"Não se aplica","metodo":"Ver açúcar."}}},{"id":"soja","nome":"Soja","grupo":"Grãos e fibras","nota":"A safra 2025/26 foi colhida no 1º semestre de 2026 e é a que representa o ano de 2026. A safra 2026/27, em plantio, aparece em Detalhes como projeção.","auto":{"ibge":{"tabela":"6588","categorias":["39443"],"modo":"alternativo"},"comex":{"ncm":["12019000"],"denominador":"volume"}},"indicadores":{"area":{"valor":48608600,"unidade":"ha","status":"estimativa","ref":"Safra 2025/26 (colhida em 2026) · Conab, 3º lev., dez/2026","fontes":["conab-graos"],"metodo":"Área plantada da safra 2025/26 (tabela 1 do 3º levantamento 2026/27). A colheita terminou, mas a Conab ainda pode revisar.","alt":[{"chave":"ibge-area","rotulo":"IBGE LSPA nov/2026 (ano civil) (IBGE LSPA nov/2026)","valor":48376297,"unidade":"ha","status":"estimativa"},{"rotulo":"Projeção Conab 2026/27","valor":49308000,"unidade":"ha","status":"projecao"}]},"produtividade":{"valor":3711,"unidade":"kg/ha","status":"estimativa","ref":"Safra 2025/26 · Conab, dez/2026","fontes":["conab-graos"],"metodo":"Produtividade média nacional.","alt":[{"chave":"ibge-produtividade","rotulo":"IBGE LSPA nov/2026 (IBGE LSPA nov/2026)","valor":3621,"unidade":"kg/ha","status":"estimativa"},{"rotulo":"Projeção Conab 2026/27","valor":3684,"unidade":"kg/ha","status":"projecao"}]},"preco":{"valor":165.59,"unidade":"R$/sc 60 kg","porKg":2.7598,"status":"fechado","ref":"18/12/2026 · Indicador CEPEA Paranaguá","fontes":["cepea-soja"],"metodo":"Preço diário da soja posta no porto de Paranaguá (PR), saca de 60 kg. Lido automaticamente no site do CEPEA.","alt":[{"rotulo":"Indicador CEPEA Paraná (interior), 18/12/2026","valor":157.13,"unidade":"R$/sc 60 kg","status":"fechado"}]},"volume":{"valor":180406600,"unidade":"t","status":"estimativa","ref":"Safra 2025/26 · Conab, dez/2026","fontes":["conab-graos"],"metodo":"Produção nacional da safra colhida em 2026.","alt":[{"chave":"ibge-volume","rotulo":"IBGE LSPA nov/2026 (ano civil) (IBGE LSPA nov/2026)","valor":175150881,"unidade":"t","status":"estimativa"},{"rotulo":"Projeção Conab 2026/27","valor":181627100,"unidade":"t","status":"projecao"}]},"exportado_t":{"valor":110361689.8,"unidade":"t","status":"parcial","ref":"Jan–nov/2026 · Secex/Comex Stat (NCM 12019000)","fontes":["mapa-export-nov","comexstat"],"metodo":"Embarques de soja em grão no ano civil até novembro (NCM 1201.90.00).","alt":[{"rotulo":"Exportação projetada Conab 2026/27","valor":114900000,"unidade":"t","status":"projecao"}]},"exportado_pct":{"valor":61.2,"unidade":"%","status":"parcial","ref":"Jan–nov/2026 ÷ produção (Safra 2025/26 · Conab, dez/2026)","fontes":["mapa-export-nov","conab-graos"],"metodo":"110.361.690 t exportadas em jan–nov/2026 ÷ 180.406.600 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior.","alt":[{"rotulo":"Projeção Conab 2026/27 (114,9 ÷ 181,6 milhões de t)","valor":63.3,"unidade":"%","status":"projecao"}]}}},{"id":"milho","nome":"Milho","grupo":"Grãos e fibras","nota":"Soma da 1ª, 2ª e 3ª safras. A segunda safra (safrinha) de 2026 responde pela maior parte do volume.","auto":{"ibge":{"tabela":"6588","categorias":["39441","39442"],"modo":"alternativo"},"comex":{"ncm":["10059010"],"denominador":"volume"}},"indicadores":{"area":{"valor":22600500,"unidade":"ha","status":"estimativa","ref":"Safra 2025/26 · Conab, 3º lev., dez/2026","fontes":["conab-graos"],"metodo":"Soma das três safras de milho do ciclo 2025/26.","alt":[{"chave":"ibge-area","rotulo":"IBGE LSPA nov/2026 (1ª + 2ª safra) (IBGE LSPA nov/2026)","valor":23086448,"unidade":"ha","status":"estimativa"},{"rotulo":"Projeção Conab 2026/27","valor":23661300,"unidade":"ha","status":"projecao"}]},"produtividade":{"valor":6392,"unidade":"kg/ha","status":"estimativa","ref":"Safra 2025/26 · Conab, dez/2026","fontes":["conab-graos"],"metodo":"Média nacional ponderada das três safras.","alt":[{"chave":"ibge-produtividade","rotulo":"IBGE LSPA nov/2026 (cálculo) (IBGE LSPA nov/2026)","valor":6372,"unidade":"kg/ha","status":"estimativa"},{"rotulo":"Projeção Conab 2026/27","valor":6239,"unidade":"kg/ha","status":"projecao"}]},"preco":{"valor":65.73,"unidade":"R$/sc 60 kg","porKg":1.0955,"status":"fechado","ref":"18/12/2026 · Indicador do milho ESALQ/B3 (Campinas-SP)","fontes":["cepea-milho"],"metodo":"Indicador ESALQ/B3 do milho (região de Campinas-SP), saca de 60 kg, à vista. Lido automaticamente no site do CEPEA."},"volume":{"valor":144453100,"unidade":"t","status":"estimativa","ref":"Safra 2025/26 · Conab, dez/2026","fontes":["conab-graos"],"metodo":"Produção total do ciclo 2025/26.","alt":[{"chave":"ibge-volume","rotulo":"IBGE LSPA nov/2026 (ano civil) (IBGE LSPA nov/2026)","valor":145383270,"unidade":"t","status":"estimativa"},{"rotulo":"Projeção Conab 2026/27","valor":147620700,"unidade":"t","status":"projecao"}]},"exportado_t":{"valor":32229467.0,"unidade":"t","status":"parcial","ref":"Jan–nov/2026 · Secex/Comex Stat (NCM 10059010)","fontes":["mapa-export-nov","comexstat"],"metodo":"Embarques de milho no ano civil até novembro. O ano comercial do milho vai de fevereiro a janeiro e dezembro costuma ser mês forte de embarque.","alt":[{"rotulo":"Exportação projetada Conab 2026/27","valor":43000000,"unidade":"t","status":"projecao"}]},"exportado_pct":{"valor":22.3,"unidade":"%","status":"parcial","ref":"Jan–nov/2026 ÷ produção (Safra 2025/26 · Conab, dez/2026)","fontes":["mapa-export-nov","conab-graos"],"metodo":"32.229.467 t exportadas em jan–nov/2026 ÷ 144.453.100 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior.","alt":[{"rotulo":"Projeção Conab 2026/27 (43,0 ÷ 147,6 milhões de t)","valor":29.1,"unidade":"%","status":"projecao"}]}}},{"id":"algodao","nome":"Algodão","grupo":"Grãos e fibras","nota":"Valores em pluma (fibra). O 'algodão herbáceo em caroço' do IBGE soma pluma e semente, por isso é cerca de 2,3 vezes maior.","auto":{"ibge":{"tabela":"6588","categorias":["39429"],"modo":"alternativo"},"comex":{"ncm":["52010020","52010090"],"denominador":"volume"}},"indicadores":{"area":{"valor":2018400,"unidade":"ha","status":"estimativa","ref":"Safra 2025/26 · Conab, 3º lev., dez/2026","fontes":["conab-graos"],"metodo":"Área plantada de algodão no ciclo 2025/26.","alt":[{"chave":"ibge-area","rotulo":"IBGE LSPA nov/2026 (ano civil) (IBGE LSPA nov/2026)","valor":2041084,"unidade":"ha","status":"estimativa"},{"rotulo":"Projeção Conab 2026/27","valor":2086200,"unidade":"ha","status":"projecao"}]},"produtividade":{"valor":2054,"unidade":"kg/ha","status":"estimativa","ref":"Safra 2025/26 · pluma · Conab, dez/2026","fontes":["conab-graos"],"metodo":"Rendimento em pluma.","alt":[{"chave":"ibge-produtividade","rotulo":"IBGE LSPA nov/2026 (em caroço) (IBGE LSPA nov/2026)","valor":4700,"unidade":"kg/ha","status":"estimativa"},{"rotulo":"Projeção Conab 2026/27 (pluma)","valor":1986,"unidade":"kg/ha","status":"projecao"}]},"preco":{"valor":4.6104,"unidade":"R$/lp","porKg":10.1641,"status":"fechado","ref":"18/12/2026 · Indicador CEPEA/ESALQ da pluma, pagamento em 8 dias","fontes":["cepea-algodao"],"metodo":"Indicador da pluma tipo 41-4 posta em São Paulo, pagamento em 8 dias, em reais por libra-peso (1 lp = 0,4536 kg). Lido automaticamente no site do CEPEA."},"volume":{"valor":4145300,"unidade":"t","status":"estimativa","ref":"Safra 2025/26 · pluma · Conab, dez/2026","fontes":["conab-graos"],"metodo":"Produção de pluma do ciclo 2025/26.","alt":[{"chave":"ibge-volume","rotulo":"IBGE LSPA nov/2026 (em caroço) (IBGE LSPA nov/2026)","valor":9588439,"unidade":"t","status":"estimativa"},{"rotulo":"Projeção Conab 2026/27 (pluma)","valor":4143900,"unidade":"t","status":"projecao"}]},"exportado_t":{"valor":2987028.6,"unidade":"t","status":"parcial","ref":"Jan–nov/2026 · Secex/Comex Stat (NCM 52010020, 52010090)","fontes":["mapa-export-nov","comexstat"],"metodo":"Algodão não cardado nem penteado, ano civil até novembro.","alt":[{"rotulo":"Exportação no balanço Conab 2025/26","valor":3418000,"unidade":"t","status":"estimativa"},{"rotulo":"Exportação projetada Conab 2026/27","valor":3411000,"unidade":"t","status":"projecao"}]},"exportado_pct":{"valor":72.1,"unidade":"%","status":"parcial","ref":"Jan–nov/2026 ÷ produção (Safra 2025/26 · pluma · Conab, dez/2026)","fontes":["mapa-export-nov","conab-graos"],"metodo":"2.987.029 t exportadas em jan–nov/2026 ÷ 4.145.300 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior.","alt":[{"rotulo":"Balanço Conab 2025/26 (3,418 ÷ 4,145 milhões de t)","valor":82.5,"unidade":"%","status":"estimativa"}]}}},{"id":"cafe","nome":"Café","grupo":"Lavouras perenes","nota":"Arábica e conilon (robusta). A Conab mede em sacas de 60 kg de café beneficiado; aqui convertido para toneladas.","auto":{"ibge":{"tabela":"6588","categorias":["39454","39455"],"modo":"alternativo"},"comex":{"ncm":["09011110","09011190"],"denominador":"volume"}},"indicadores":{"area":{"valor":1950000,"unidade":"ha","status":"estimativa","ref":"Safra 2026 · área em produção · Conab, 3º lev., set/2026","fontes":["conab-cafe","conab-cafe-resumo"],"metodo":"Área em produção (cafezais adultos), base da produtividade. A área total da Conab, que inclui lavouras em formação, passa de 2,3 milhões de ha.","alt":[{"chave":"ibge-area","rotulo":"IBGE LSPA nov/2026 (arábica + canephora), área plantada (IBGE LSPA nov/2026)","valor":2017984,"unidade":"ha","status":"estimativa"}]},"produtividade":{"valor":2076,"unidade":"kg/ha","status":"estimativa","ref":"Safra 2026 · 34,6 sc/ha · Conab, 3º lev.","fontes":["conab-cafe-resumo"],"metodo":"34,6 sacas por hectare × 60 kg.","alt":[{"chave":"ibge-produtividade","rotulo":"IBGE LSPA nov/2026 (cálculo) (IBGE LSPA nov/2026)","valor":2061,"unidade":"kg/ha","status":"estimativa"}]},"preco":{"valor":1690.16,"unidade":"R$/sc 60 kg","porKg":28.1693,"status":"fechado","ref":"18/12/2026 · Indicador CEPEA arábica, São Paulo","fontes":["cepea-cafe"],"metodo":"Preço diário do arábica tipo 6, bebida dura para melhor, posto em São Paulo. O robusta é cotado à parte, posto no Espírito Santo. Lido automaticamente no site do CEPEA.","alt":[{"rotulo":"Robusta CEPEA (ES), 18/12/2026","valor":824.26,"unidade":"R$/sc 60 kg","status":"fechado"}]},"volume":{"valor":4056000,"unidade":"t","status":"estimativa","ref":"Safra 2026 · 67,6 milhões de sacas (48,2 arábica + 19,4 conilon) · Conab, set/2026","fontes":["conab-cafe","conab-cafe-resumo"],"metodo":"67,6 milhões de sacas × 60 kg. Colheita encerrada; o 4º levantamento fecha o número.","alt":[{"chave":"ibge-volume","rotulo":"IBGE LSPA nov/2026 (ano civil) (IBGE LSPA nov/2026)","valor":4148573,"unidade":"t","status":"estimativa"}]},"exportado_t":{"valor":2054832.1,"unidade":"t","status":"parcial","ref":"Jan–nov/2026 · Secex/Comex Stat (NCM 09011110, 09011190)","fontes":["mapa-export-nov","comexstat"],"metodo":"Café verde (não torrado) no ano civil até novembro. Não inclui solúvel nem torrado."},"exportado_pct":{"valor":50.7,"unidade":"%","status":"parcial","ref":"Jan–nov/2026 ÷ produção (Safra 2026 · 67,6 milhões de sacas (48,2 arábica + 19,4 conilon) · Conab, set/2026)","fontes":["mapa-export-nov","conab-cafe"],"metodo":"2.054.832 t exportadas em jan–nov/2026 ÷ 4.056.000 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior."}}},{"id":"laranja","nome":"Laranja","grupo":"Frutas","nota":"O IBGE cobre o país inteiro, no ano civil. Fundecitrus e CitrusBR cobrem o cinturão citrícola (SP e Triângulo/Sudoeste Mineiro), em safra de julho a junho. A exportação é quase toda em suco.","auto":{"ibge":{"tabela":"6588","categorias":["39463"],"modo":"primario"},"comex":{"ncm":["20091100","20091200","20091900"],"denominador":null,"rotulo":"Suco de laranja exportado em peso físico, todos os tipos (inclui o não concentrado),"}},"indicadores":{"area":{"valor":573214,"unidade":"ha","status":"estimativa","ref":"Ano civil 2026 · IBGE LSPA nov/2026","fontes":["ibge-lspa"],"metodo":"Área plantada, Brasil."},"produtividade":{"valor":26333,"unidade":"kg/ha","status":"estimativa","ref":"Ano civil 2026 · IBGE LSPA nov/2026","fontes":["ibge-lspa"],"metodo":"Rendimento médio publicado pelo IBGE (produção ÷ área colhida)."},"preco":{"valor":27.5,"unidade":"R$/cx 40,8 kg","porKg":0.674,"status":"fechado","ref":"18/12/2026 · Indicador CEPEA laranja para indústria (SP), a prazo","fontes":["cepea-citros"],"metodo":"Valor pago ao citricultor pela laranja posta na indústria (pera e tardias), caixa de 40,8 kg, a prazo, média móvel de cinco dias. Lido automaticamente no site do CEPEA.","alt":[{"rotulo":"Laranja pera in natura CEPEA, na árvore, 18/12/2026","valor":31.3,"unidade":"R$/cx 40,8 kg","status":"fechado"}]},"volume":{"valor":14819260,"unidade":"t","status":"estimativa","ref":"Ano civil 2026 · IBGE LSPA nov/2026","fontes":["ibge-lspa"],"metodo":"Produção nacional estimada para 2026.","alt":[{"rotulo":"Cinturão citrícola, safra 2026/27 (267,45 mi cx × 40,8 kg)","valor":10911960,"unidade":"t","status":"projecao"}]},"exportado_t":{"valor":746900,"unidade":"t de suco","status":"fechado","ref":"Safra 2025/26 (jul/25–jun/26) · suco FCOJ equivalente · CitrusBR/Secex","fontes":["citrusbr-export"],"metodo":"Suco de laranja exportado, em equivalente concentrado a 66° Brix. Medido em suco, não em fruta.","alt":[{"chave":"comex","rotulo":"Suco de laranja exportado em peso físico, todos os tipos (inclui o não concentrado), jan–nov/2026, NCM 20091100, 20091200, 20091900 (Comex Stat)","valor":2090698.5,"unidade":"t","status":"parcial"}]},"exportado_pct":{"valor":79.3,"unidade":"%","status":"fechado","ref":"Suco exportado ÷ suco produzido, safra 2025/26","fontes":["citrusbr-export","citrusbr-estoques"],"metodo":"746,9 mil t exportadas ÷ 942,1 mil t de suco produzidas (CitrusBR). Mede o destino do suco; cerca de 90% das caixas do cinturão vão para a indústria."}}},{"id":"cacau","nome":"Cacau","grupo":"Lavouras perenes","nota":"O Brasil exporta sobretudo derivados (manteiga, pó e líquor), quase nada de amêndoa, e ainda importa amêndoas. Não há série oficial que converta derivados em amêndoa de forma comparável.","auto":{"ibge":{"tabela":"6588","categorias":["39453"],"modo":"primario"},"comex":{"ncm":["18010000","18031000","18032000","18040000","18050000"],"denominador":null,"rotulo":"Amêndoa e derivados exportados em peso físico,"}},"indicadores":{"area":{"valor":644630,"unidade":"ha","status":"estimativa","ref":"Ano civil 2026 · IBGE LSPA nov/2026","fontes":["ibge-lspa"],"metodo":"Área plantada de cacau, Brasil."},"produtividade":{"valor":508,"unidade":"kg/ha","status":"estimativa","ref":"Ano civil 2026 · IBGE LSPA nov/2026","fontes":["ibge-lspa"],"metodo":"Rendimento médio em amêndoa."},"preco":{"valor":340.0,"unidade":"R$/@ 15 kg","porKg":22.6667,"status":"fechado","ref":"21/12/2026 · Ilhéus e Itabuna-BA (Agrolink)","fontes":["agrolink-cacau"],"metodo":"Cotação de praça por arroba de amêndoa (arroba de 15 kg, padrão do mercado baiano). Em 21/12/2026 as praças da Bahia iam de R$ 247,50 a R$ 340,00, conforme qualidade e local; o Agrolink não audita os preços. Lido automaticamente.","alt":[{"rotulo":"Camacan-BA, 21/12/2026","valor":330.0,"unidade":"R$/@ 15 kg","status":"fechado"},{"rotulo":"Gandu-BA, 21/12/2026","valor":250.0,"unidade":"R$/@ 15 kg","status":"fechado"},{"rotulo":"Itamaraju-BA, 21/12/2026","valor":247.5,"unidade":"R$/@ 15 kg","status":"fechado"}]},"volume":{"valor":327084,"unidade":"t","status":"estimativa","ref":"Ano civil 2026 · IBGE LSPA nov/2026","fontes":["ibge-lspa"],"metodo":"Produção de amêndoa estimada para 2026."},"exportado_t":{"valor":null,"unidade":"t","status":"lacuna","ref":"Exporta derivados","fontes":["comexstat"],"texto":"Lacuna (derivados)","metodo":"As exportações são de derivados, com amêndoa só residual. A rotina automática traz o peso exportado de amêndoa e derivados (NCM 1801, 1803, 1804 e 1805) para consulta, sem converter em percentual.","alt":[{"chave":"comex","rotulo":"Amêndoa e derivados exportados em peso físico, jan–nov/2026, NCM 18010000, 18031000, 18032000, 18040000, 18050000 (Comex Stat)","valor":58140.2,"unidade":"t","status":"parcial"}]},"exportado_pct":{"valor":null,"unidade":"%","status":"lacuna","ref":"—","fontes":["comexstat"],"texto":"Lacuna","metodo":"Dividir peso de derivado por produção de amêndoa daria um percentual enganoso."}}},{"id":"limao","nome":"Limão (lima ácida tahiti)","grupo":"Frutas","nota":"O IBGE não acompanha o limão no levantamento mensal (LSPA). A melhor série oficial é a PAM, cujo último ano fechado é 2025. A PAM soma todos os limões, mas o tahiti responde por quase todo o volume.","auto":{"ibge":{"tabela":"1613","categorias":["2734"],"modo":"primario"},"comex":{"ncm":["08055000"],"denominador":"volume"}},"indicadores":{"area":{"valor":72743,"unidade":"ha","status":"defasado","ref":"Ano 2025 · IBGE PAM 2025","fontes":["ibge-pam"],"metodo":"Último dado definitivo. Não há estimativa oficial para 2026; a PAM 2026 sai em 2027."},"produtividade":{"valor":25556,"unidade":"kg/ha","status":"defasado","ref":"Ano 2025 · IBGE PAM 2025","fontes":["ibge-pam"],"metodo":"Rendimento médio, PAM 2025."},"preco":{"valor":21.25,"unidade":"R$/cx 27 kg","porKg":0.787,"status":"fechado","ref":"21/12/2026 · maioria das praças de SP (Agrolink)","fontes":["agrolink-limao"],"metodo":"Cotação de praça da lima ácida tahiti, caixa de 27 kg. Em 21/12/2026, 14 praças informaram preços de R$ 15,00 a R$ 25,00; o valor principal é o preço mais frequente (ou a mediana, se nenhum se repetir). O Agrolink não audita os preços. Lido automaticamente.","alt":[{"rotulo":"Limeira-SP, 21/12/2026","valor":15.0,"unidade":"R$/cx 27 kg","status":"fechado"},{"rotulo":"Bebedouro-SP, 21/12/2026","valor":25.0,"unidade":"R$/cx 27 kg","status":"fechado"},{"rotulo":"Araraquara-SP, 21/12/2026","valor":24.55,"unidade":"R$/cx 27 kg","status":"fechado"}]},"volume":{"valor":1855085,"unidade":"t","status":"defasado","ref":"Ano 2025 · IBGE PAM 2025","fontes":["ibge-pam"],"metodo":"Produção definitiva de 2025."},"exportado_t":{"valor":175140.2,"unidade":"t","status":"parcial","ref":"Jan–nov/2026 · Secex/Comex Stat (NCM 08055000)","fontes":["lima-uf","comexstat"],"metodo":"Limas e limões frescos exportados pelo Brasil para todos os destinos (NCM 0805.50.00), no ano civil até o último mês publicado. A Europa recebe cerca de 97%; em jan–nov/2026, São Paulo e Bahia embarcaram 139,9 mil t para lá."},"exportado_pct":{"valor":9.4,"unidade":"%","status":"parcial","ref":"Jan–nov/2026 ÷ produção (Ano 2025 · IBGE PAM 2025)","fontes":["lima-uf","ibge-pam"],"metodo":"175.140 t exportadas em jan–nov/2026 ÷ 1.855.085 t de produção. Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior."}}},{"id":"seringueira","nome":"Seringueira (borracha natural)","grupo":"Lavouras perenes","nota":"Série com mais lacunas: não há levantamento oficial mensal. A produção da PAM é em coágulo (látex coagulado, cerca de 53% de borracha seca). O Brasil é importador líquido de borracha natural.","auto":{"ibge":{"tabela":"1613","categorias":["2721"],"modo":"primario"},"comex":{"ncm":["40012200"],"denominador":"volume","fator":0.53}},"indicadores":{"area":{"valor":210631,"unidade":"ha","status":"defasado","ref":"Ano 2025 · IBGE PAM 2025","fontes":["ibge-pam"],"metodo":"Último dado definitivo. Não há estimativa oficial para 2026."},"produtividade":{"valor":2362,"unidade":"kg/ha","status":"defasado","ref":"Ano 2025 · IBGE PAM 2025","fontes":["ibge-pam"],"metodo":"Rendimento em coágulo, não em borracha seca."},"preco":{"valor":4.68,"unidade":"R$/kg coágulo DRC 53%","porKg":4.68,"status":"defasado","ref":"Julho/2026 · IEA-SP (publicado em 28/10/2026)","fontes":["radar-borracha"],"metodo":"Preço médio recebido pelo produtor paulista por kg de coágulo. É o último publicado; para comparação, veja a referência GEB-10 e a paridade de importação em Detalhes.","alt":[{"rotulo":"Referência GEB-10 SP, jun/jul 2026","valor":11.96,"unidade":"R$/kg","status":"fechado"},{"rotulo":"Paridade de importação CNA/IEA, out/2026","valor":18.29,"unidade":"R$/kg","status":"fechado"}]},"volume":{"valor":489911,"unidade":"t de coágulo","status":"defasado","ref":"Ano 2025 · IBGE PAM 2025","fontes":["ibge-pam"],"metodo":"Produção definitiva de 2025, em coágulo. Em borracha seca equivale a cerca de 260 mil t."},"exportado_t":{"valor":11479.9,"unidade":"t","status":"parcial","ref":"Jan–nov/2026 · Secex/Comex Stat (NCM 40012200)","fontes":["radar-borracha","comexstat"],"metodo":"Exportação de borracha natural técnica especificada. No mesmo período o Brasil importou 80.319 t da mesma NCM.","alt":[{"rotulo":"Importado jan–nov/2026 (NCM 4001.22.00)","valor":80319.3,"unidade":"t","status":"parcial"}]},"exportado_pct":{"valor":4.4,"unidade":"%","status":"estimativa","ref":"Jan–nov/2026 ÷ produção (Ano 2025 · IBGE PAM 2025)","fontes":["radar-borracha","ibge-pam"],"metodo":"11.480 t exportadas em jan–nov/2026 ÷ 489.911 t de produção × 0,53 (borracha seca). Exportação no ano civil comparada à produção do ano de referência da linha; enquanto o ano não fecha, o percentual final tende a ser maior."}}}]}/*DADOS_FIM*/
+</script>
+<script>
+(function(){
+"use strict";
+var STATUS_ROTULO={"fechado":"fechado","estimativa":"estimativa","projecao":"projeção","parcial":"parcial","defasado":"defasado","lacuna":"lacuna","nao-aplica":"não se aplica"};
+var STATUS_DESC={"fechado":"resultado apurado","estimativa":"ano em curso, pode ser revisto","projecao":"safra futura","parcial":"só parte do ano","defasado":"anterior a 2026","lacuna":"sem dado comparável"};
+var NOMES_IND={preco:"Preço",area:"Área",produtividade:"Produtividade",volume:"Produção",exportado_t:"Volume exportado",exportado_pct:"% exportado"};
+var dados=null, grupo="", ordem={k:"ordem",dir:"asc"};
+var $=function(id){return document.getElementById(id);};
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function fmt(v,d){if(v==null||isNaN(v))return "—";return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function fmtGrande(v){if(v==null)return "—";return fmt(v,(Math.abs(v)>=1000||v%1===0)?0:1);}
+/* número curto para tela pequena: 180,4 mi · 9,05 mi · 573 mil */
+function curto(v){
+  if(v==null||isNaN(v))return "—";var a=Math.abs(v);
+  if(a>=1e9)return fmt(v/1e9,a>=1e10?1:2)+" bi";
+  if(a>=1e6)return fmt(v/1e6,a>=1e7?1:2)+" mi";
+  if(a>=1e4)return fmt(v/1e3,0)+" mil";
+  return fmt(v,v%1===0?0:1);
+}
+function badge(st){return '<span class="badge b-'+esc(st)+'">'+esc(STATUS_ROTULO[st]||st)+'</span>';}
+function dataBR(iso){
+  if(!iso)return "";var d=new Date(iso);if(isNaN(d))return esc(iso);
+  return d.toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"})+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"});
+}
+function valorOrdenacao(c,k){
+  if(k==="ordem")return c._ordem; if(k==="nome")return c.nome;
+  if(k==="precoKg"){var p=c.indicadores.preco;return p&&p.porKg!=null?p.porKg:null;}
+  var i=c.indicadores[k];return i&&i.valor!=null?i.valor:null;
+}
+function linkFonte(id){
+  var f=dados.fontes[id];if(!f)return esc(id);
+  return f.url?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.nome)+'</a>':esc(f.nome);
+}
+
+function metrica(rotulo,ind,un,cheio){
+  if(!ind)return "";
+  var v=ind.valor==null?'<div class="v txt">'+esc(ind.texto||"—")+'</div>'
+    :'<div class="v">'+(cheio?fmtGrande(ind.valor):curto(ind.valor))+(un?' <span class="u">'+un+'</span>':'')+'</div>';
+  return '<div class="m"><div class="l">'+rotulo+'</div>'+v+'<div class="b">'+badge(ind.status)+'</div></div>';
+}
+function unidadeCurta(ind,padrao){return ind&&ind.unidade&&ind.unidade!==padrao?esc(ind.unidade):(padrao==="kg/ha"?"kg/ha":padrao);}
+
+function cartao(c){
+  var I=c.indicadores,p=I.preco,h='<article class="card" id="c-'+esc(c.id)+'"><div class="card-top">';
+  h+='<div class="c-nome"><h2>'+esc(c.nome)+'</h2><span class="c-grupo">'+esc(c.grupo)+'</span></div>';
+  if(p&&p.valor!=null){
+    h+='<div class="preco"><span class="v">R$ '+fmt(p.valor,2)+'</span><span class="u">'+esc(p.unidade.replace(/^R\$\//,"por "))+'</span> '+badge(p.status);
+    if(p.porKg!=null)h+='<span class="kg">≈ R$ '+fmt(p.porKg,2)+' por kg</span>';
+    h+='</div><div class="ref">'+esc(p.ref)+'</div>';
+  }
+  h+='</div><div class="grade">';
+  h+=metrica("Área",I.area,unidadeCurta(I.area,"ha"));
+  h+=metrica("Produtividade",I.produtividade,unidadeCurta(I.produtividade,"kg/ha"),true);
+  h+=metrica("Produção",I.volume,unidadeCurta(I.volume,"t"));
+  h+=metrica("Exportado",I.exportado_t,unidadeCurta(I.exportado_t,"t"));
+  var e=I.exportado_pct;
+  if(e){
+    h+='<div class="m pct"><div class="l">% exportado da produção</div>';
+    if(e.valor==null)h+='<div class="v txt">'+esc(e.texto||"—")+'</div><div class="b">'+badge(e.status)+'</div>';
+    else h+='<div class="v">'+fmt(e.valor,1)+'% '+badge(e.status)+'</div><div class="pctbar" aria-hidden="true"><span style="width:'+Math.max(0,Math.min(100,e.valor))+'%"></span></div>';
+    h+='</div>';
+  }
+  h+='</div><details class="det"><summary>Detalhes, métodos e fontes</summary><div class="det-corpo">';
+  if(c.nota)h+='<p class="nota">'+esc(c.nota)+'</p>';
+  Object.keys(NOMES_IND).forEach(function(k){
+    var ind=I[k];if(!ind)return;
+    var val=ind.valor==null?esc(ind.texto||"—"):(k==="exportado_pct"?fmt(ind.valor,1)+"%":(k==="preco"?"R$ "+fmt(ind.valor,2)+" "+esc(ind.unidade.replace(/^R\$\//,"/")):fmtGrande(ind.valor)+" "+esc(ind.unidade)));
+    h+='<h3>'+NOMES_IND[k]+': '+val+' '+badge(ind.status)+'</h3><p>'+esc(ind.ref||"")+'</p>';
+    if(ind.metodo)h+='<p>'+esc(ind.metodo)+'</p>';
+    if(ind.alt&&ind.alt.length){
+      h+='<ul>';ind.alt.forEach(function(a){
+        var v=a.valor==null?"—":(a.unidade==="%"?fmt(a.valor,1)+"%":(/^R\$/.test(a.unidade)?"R$ "+fmt(a.valor,2)+" "+esc(a.unidade.replace(/^R\$\//,"/")):fmtGrande(a.valor)+" "+esc(a.unidade)));
+        h+='<li>'+esc(a.rotulo)+': <strong>'+v+'</strong> '+badge(a.status)+'</li>';});
+      h+='</ul>';
+    }
+    if(ind.fontes&&ind.fontes.length)h+='<p>Fonte: '+ind.fontes.map(linkFonte).join("; ")+'</p>';
+  });
+  return h+'</div></details></article>';
+}
+
+function render(){
+  if(!dados)return;
+  var abertos={};document.querySelectorAll("details.det[open]").forEach(function(d){abertos[d.parentNode.id]=1;});
+  var lista=dados.culturas.filter(function(c){return !grupo||c.grupo===grupo;});
+  lista.sort(function(a,b){
+    var va=valorOrdenacao(a,ordem.k),vb=valorOrdenacao(b,ordem.k);
+    if(va==null&&vb==null)return a._ordem-b._ordem;if(va==null)return 1;if(vb==null)return -1;
+    var r=(typeof va==="string")?va.localeCompare(vb,"pt-BR"):va-vb;return ordem.dir==="asc"?r:-r;
+  });
+  $("lista").innerHTML=lista.length?lista.map(cartao).join(""):'<p class="vazio">Nenhum produto neste grupo.</p>';
+  Object.keys(abertos).forEach(function(id){var el=document.querySelector("#"+id+" details.det");if(el)el.open=true;});
+  $("contagem").textContent=lista.length+" de "+dados.culturas.length+" produtos";
+  $("estado").textContent="Dados de "+dataBR(dados.atualizado_em)+(dados.atualizado_por?" · "+dados.atualizado_por:"");
+  $("fontes").innerHTML=Object.keys(dados.fontes).map(function(id){return "<li>"+linkFonte(id)+"</li>";}).join("");
+}
+function chips(){
+  var gs=[];dados.culturas.forEach(function(c){if(gs.indexOf(c.grupo)<0)gs.push(c.grupo);});
+  if(grupo&&gs.indexOf(grupo)<0)grupo="";
+  $("chips").innerHTML=[""].concat(gs).map(function(g){
+    return '<button type="button" class="chip" data-g="'+esc(g)+'" aria-pressed="'+(g===grupo)+'">'+(g?esc(g):"Todos")+'</button>';}).join("");
+}
+function preparar(d){d.culturas.forEach(function(c,i){c._ordem=i;});dados=d;chips();return d;}
+function msg(t,tipo){var m=$("msg");m.textContent=t;m.className=tipo||"";}
+
+/* --- IBGE ao vivo (SIDRA, API v3), mesma lógica da versão completa --- */
+function ibgeUrl(tab,cats){
+  if(tab==="6588")return "https://servicodados.ibge.gov.br/api/v3/agregados/6588/periodos/-1/variaveis/109|216|35|36?localidades=N1[all]&classificacao=48["+cats.join(",")+"]";
+  return "https://servicodados.ibge.gov.br/api/v3/agregados/1613/periodos/-1/variaveis/2313|216|214|112?localidades=N1[all]&classificacao=82["+cats.join(",")+"]";
+}
+function lerIbge(json){
+  var out={periodo:null,porCat:{}};
+  (json||[]).forEach(function(v){(v.resultados||[]).forEach(function(r){
+    var cat=null;(r.classificacoes||[]).forEach(function(cl){var ks=Object.keys(cl.categoria||{});if(ks.length)cat=ks[0];});
+    (r.series||[]).forEach(function(s){var per=Object.keys(s.serie||{})[0];if(!per)return;out.periodo=per;
+      var num=parseFloat(String(s.serie[per]).replace(",","."));if(!isNaN(num)){out.porCat[cat]=out.porCat[cat]||{};out.porCat[cat][v.id]=num;}});
+  });});
+  return out;
+}
+function aplicarIbge(c,res,tab){
+  var cats=c.auto.ibge.categorias,area=0,colh=0,prod=0,ok=true;
+  var vA=tab==="6588"?"109":"2313",vC="216",vP=tab==="6588"?"35":"214";
+  cats.forEach(function(k){var x=res.porCat[k];if(!x||x[vA]==null||x[vP]==null){ok=false;return;}area+=x[vA];colh+=(x[vC]||x[vA]);prod+=x[vP];});
+  if(!ok||!area)return false;
+  var rend=Math.round(prod/colh*1000);
+  var MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  var per=res.periodo,perTxt=tab==="6588"?("LSPA "+MES[parseInt(per.slice(4),10)-1]+"/"+per.slice(0,4)):("PAM "+per);
+  var ano=per.slice(0,4),anoAtual=String(new Date().getFullYear());
+  if(c.auto.ibge.modo==="primario"){
+    var st=(tab==="6588")?"estimativa":(ano>=anoAtual?"fechado":"defasado");
+    var ref=(tab==="6588"?"Ano civil "+ano+" · IBGE ":"Ano "+ano+" · IBGE ")+perTxt+" (consulta ao vivo)";
+    [["area",area],["produtividade",rend],["volume",prod]].forEach(function(t){var i=c.indicadores[t[0]];i.valor=t[1];i.status=st;i.ref=ref;});
+  }else{
+    [["area","ibge-area",area],["produtividade","ibge-produtividade",rend],["volume","ibge-volume",prod]].forEach(function(t){
+      (c.indicadores[t[0]].alt||[]).forEach(function(a){if(a.chave===t[1]){a.valor=t[2];a.rotulo=a.rotulo.replace(/LSPA \w+\/\d{4}/,perTxt).replace(/ \(ao vivo\)$/,"")+" (ao vivo)";}});
+    });
+  }
+  return per;
+}
+function buscarIbge(){
+  var grupos={"6588":[],"1613":[]};
+  dados.culturas.forEach(function(c){if(c.auto&&c.auto.ibge)c.auto.ibge.categorias.forEach(function(k){grupos[c.auto.ibge.tabela].push(k);});});
+  return Promise.all(Object.keys(grupos).map(function(tab){
+    var ctl=("AbortController" in window)?new AbortController():null;var t=setTimeout(function(){if(ctl)ctl.abort();},20000);
+    return fetch(ibgeUrl(tab,grupos[tab]),{cache:"no-store",signal:ctl?ctl.signal:undefined})
+      .then(function(r){clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+      .then(function(j){var res=lerIbge(j),per=null;dados.culturas.forEach(function(c){if(c.auto&&c.auto.ibge&&c.auto.ibge.tabela===tab){var p=aplicarIbge(c,res,tab);if(p)per=p;}});return {tab:tab,ok:!!per,per:per};})
+      .catch(function(e){clearTimeout(t);return {tab:tab,ok:false,erro:e.name==="AbortError"?"tempo esgotado":e.message};});
+  }));
+}
+function carregarArquivo(forcar){
+  if(location.protocol==="file:")return Promise.reject(new Error("arquivo aberto do computador"));
+  return fetch("dados.json"+(forcar?"?t="+Date.now():""),{cache:forcar?"no-store":"default"})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
+}
+function embutidos(){
+  try{var t=$("dados-embutidos").textContent.replace("/*DADOS_INICIO*/","").replace("/*DADOS_FIM*/","").trim();var d=JSON.parse(t);return d&&d.culturas?d:null;}catch(e){return null;}
+}
+function atualizar(){
+  var b=$("btn-atualizar");b.disabled=true;b.classList.add("girando");b.querySelector("span").textContent="Atualizando";
+  msg("Buscando os números mais recentes…");
+  var partes=[];
+  carregarArquivo(true).then(function(d){preparar(d);partes.push("dados de "+dataBR(d.atualizado_em));},
+    function(e){partes.push("arquivo não recarregado ("+e.message+")");})
+  .then(buscarIbge)
+  .then(function(rs){
+    var erros=[];
+    rs.forEach(function(r){var nome=r.tab==="6588"?"IBGE LSPA":"IBGE PAM";if(r.ok)partes.push(nome+" ao vivo");else erros.push(nome+" não respondeu");});
+    render();
+    msg("Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"})+": "+partes.join(" · ")+(erros.length?". "+erros.join("; ")+".":"."),erros.length?"erro":"ok");
+  })
+  .catch(function(e){msg("Não foi possível atualizar: "+e.message+".","erro");})
+  .then(function(){b.disabled=false;b.classList.remove("girando");b.querySelector("span").textContent="Atualizar";});
+}
+
+/* eventos */
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;grupo=b.getAttribute("data-g");chips();render();});
+$("ordem").addEventListener("change",function(){var p=this.value.split(":");ordem={k:p[0],dir:p[1]};render();});
+$("btn-atualizar").addEventListener("click",atualizar);
+$("link-desktop").addEventListener("click",function(){try{localStorage.setItem("painel-versao","desktop");}catch(e){}});
+$("legenda").innerHTML=Object.keys(STATUS_DESC).map(function(k){return "<span>"+badge(k)+" "+STATUS_DESC[k]+"</span>";}).join("");
+try{localStorage.setItem("painel-versao","celular");}catch(e){}
+
+var emb=embutidos();
+carregarArquivo(false).then(function(d){preparar(d);render();},function(){
+  if(emb){preparar(emb);render();}
+  else{$("estado").textContent="";msg("Não encontrei os dados. Abra a página pelo endereço publicado.","erro");}
+});
+})();
+</script>
+</body>
+</html>

@@ -33,6 +33,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dados.json index.html
+          git add dados.json index.html celular.html
           git commit -m "Atualiza números (IBGE, Comex Stat e preços)"
           git push

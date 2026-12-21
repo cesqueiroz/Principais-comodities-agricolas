@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "celular.html"
       - "dados.json"
       - "firebase.json"
       - ".firebaserc"
