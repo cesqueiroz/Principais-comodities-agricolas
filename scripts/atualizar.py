@@ -6,8 +6,9 @@
 - Secex/Comex Stat: peso exportado (kg) do ano corrente, de janeiro ao último
   mês publicado, pelas NCMs configuradas em cada cultura.
 
-Preços (CEPEA, praças) e números da Conab não têm API aberta e continuam sendo
-editados à mão em dados.json. Se uma fonte falhar, os números anteriores ficam
+- Preços: CEPEA (açúcar, soja, milho, algodão, café, laranja) e Agrolink
+  (cacau, limão), em scripts/precos.py. ATR da cana, borracha e números da
+  Conab continuam editados à mão em dados.json. Se uma fonte falhar, os números anteriores ficam
 como estão e a falha é registrada em dados.json -> automatico.mensagens.
 Usa só a biblioteca padrão do Python.
 """
@@ -17,6 +18,8 @@ import pathlib
 import sys
 import urllib.error
 import urllib.request
+
+from precos import atualizar_precos
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 ARQ = RAIZ / "dados.json"
@@ -206,17 +209,19 @@ def main() -> int:
     msgs = []
     ibge = atualizar_ibge(d, msgs)
     comex = atualizar_comex(d, msgs)
+    precos = atualizar_precos(d, msgs)
     agora = dt.datetime.now(FUSO).replace(microsecond=0).isoformat()
     d.setdefault("automatico", {}).update(
         ultima_execucao=agora, ibge=ibge or d["automatico"].get("ibge"),
-        comex=comex or d["automatico"].get("comex"), mensagens=msgs)
+        comex=comex or d["automatico"].get("comex"),
+        precos=precos or d["automatico"].get("precos"), mensagens=msgs)
     if json.dumps(d["culturas"], ensure_ascii=False, sort_keys=True) != antes:
         d["atualizado_em"] = agora
-        d["atualizado_por"] = "rotina automática (IBGE e Comex Stat)"
+        d["atualizado_por"] = "rotina automática (IBGE, Comex Stat, CEPEA e Agrolink)"
     ARQ.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for m in msgs:
         print("aviso:", m)
-    print("IBGE:", ibge, "| Comex:", comex)
+    print("IBGE:", ibge, "| Comex:", comex, "| Preços:", ", ".join(precos) or "nenhum")
     return 0
 
 
