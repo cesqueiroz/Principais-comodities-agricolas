@@ -1,10 +1,10 @@
 {
   "versao": 1,
   "titulo": "Principais commodities agrícolas do Brasil — 2026",
-  "atualizado_em": "2026-12-22T23:17:41-03:00",
+  "atualizado_em": "2026-12-23T23:36:45-03:00",
   "atualizado_por": "rotina automática (IBGE, Comex Stat, CEPEA e Agrolink)",
   "automatico": {
-    "ultima_execucao": "2026-12-22T23:17:41-03:00",
+    "ultima_execucao": "2026-12-23T23:36:45-03:00",
     "ibge": {
       "6588": "202611",
       "1613": "2025"
@@ -68,15 +68,15 @@
       "url": "https://comexstat.mdic.gov.br/pt/geral"
     },
     "cepea-soja": {
-      "nome": "CEPEA/Esalq – indicadores de soja (22/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
+      "nome": "CEPEA/Esalq – indicadores de soja (23/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
       "url": "https://www.cepea.org.br/br/indicador/soja.aspx"
     },
     "agrolink-cacau": {
-      "nome": "Agrolink – cacau, arroba, praças da Bahia (23/12/2026)",
+      "nome": "Agrolink – cacau, arroba, praças da Bahia (24/12/2026)",
       "url": "https://www.agrolink.com.br/cotacoes/cacau-1/ba"
     },
     "agrolink-limao": {
-      "nome": "Agrolink – lima ácida tahiti, caixa 27 kg, praças de SP (23/12/2026)",
+      "nome": "Agrolink – lima ácida tahiti, caixa 27 kg, praças de SP (24/12/2026)",
       "url": "https://www.agrolink.com.br/cotacoes/lima-acida-tahiti-cx-27kg"
     },
     "atr": {
@@ -104,23 +104,23 @@
       "url": null
     },
     "cepea-acucar": {
-      "nome": "CEPEA/Esalq – indicadores de açúcar (22/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
+      "nome": "CEPEA/Esalq – indicadores de açúcar (23/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
       "url": "https://www.cepea.org.br/br/indicador/acucar.aspx"
     },
     "cepea-milho": {
-      "nome": "CEPEA/Esalq – indicadores de milho (22/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
+      "nome": "CEPEA/Esalq – indicadores de milho (23/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
       "url": "https://www.cepea.org.br/br/indicador/milho.aspx"
     },
     "cepea-algodao": {
-      "nome": "CEPEA/Esalq – indicadores de algodão (22/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
+      "nome": "CEPEA/Esalq – indicadores de algodão (23/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
       "url": "https://www.cepea.org.br/br/indicador/algodao.aspx"
     },
     "cepea-cafe": {
-      "nome": "CEPEA/Esalq – indicadores de café (22/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
+      "nome": "CEPEA/Esalq – indicadores de café (23/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
       "url": "https://www.cepea.org.br/br/indicador/cafe.aspx"
     },
     "cepea-citros": {
-      "nome": "CEPEA/Esalq – indicadores de citros (22/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
+      "nome": "CEPEA/Esalq – indicadores de citros (23/12/2026). Licença de uso de dados: CEPEA (CC BY-NC 4.0)",
       "url": "https://www.cepea.org.br/br/indicador/citros.aspx"
     }
   },
@@ -164,19 +164,19 @@
           "metodo": "Não se aplica diretamente: o açúcar por hectare depende do ATR e da divisão açúcar/etanol de cada usina."
         },
         "preco": {
-          "valor": 139.18,
+          "valor": 139.59,
           "unidade": "R$/sc 50 kg",
-          "porKg": 2.7836,
+          "porKg": 2.7918,
           "status": "fechado",
-          "ref": "22/12/2026 · Indicador CEPEA açúcar cristal, São Paulo",
+          "ref": "23/12/2026 · Indicador CEPEA açúcar cristal, São Paulo",
           "fontes": [
             "cepea-acucar"
           ],
           "metodo": "Preço diário do açúcar cristal branco posto em São Paulo, saca de 50 kg, com ICMS (7%). Lido automaticamente no site do CEPEA.",
           "alt": [
             {
-              "rotulo": "Indicador CEPEA açúcar cristal, Santos (FOB), 22/12/2026",
-              "valor": 135.37,
+              "rotulo": "Indicador CEPEA açúcar cristal, Santos (FOB), 23/12/2026",
+              "valor": 135.78,
               "unidade": "R$/sc 50 kg",
               "status": "fechado"
             }
@@ -398,19 +398,19 @@
           ]
         },
         "preco": {
-          "valor": 163.05,
+          "valor": 160.64,
           "unidade": "R$/sc 60 kg",
-          "porKg": 2.7175,
+          "porKg": 2.6773,
           "status": "fechado",
-          "ref": "22/12/2026 · Indicador CEPEA Paranaguá",
+          "ref": "23/12/2026 · Indicador CEPEA Paranaguá",
           "fontes": [
             "cepea-soja"
           ],
           "metodo": "Preço diário da soja posta no porto de Paranaguá (PR), saca de 60 kg. Lido automaticamente no site do CEPEA.",
           "alt": [
             {
-              "rotulo": "Indicador CEPEA Paraná (interior), 22/12/2026",
-              "valor": 156.35,
+              "rotulo": "Indicador CEPEA Paraná (interior), 23/12/2026",
+              "valor": 155.81,
               "unidade": "R$/sc 60 kg",
               "status": "fechado"
             }
@@ -554,11 +554,11 @@
           ]
         },
         "preco": {
-          "valor": 65.87,
+          "valor": 65.92,
           "unidade": "R$/sc 60 kg",
-          "porKg": 1.0978,
+          "porKg": 1.0987,
           "status": "fechado",
-          "ref": "22/12/2026 · Indicador do milho ESALQ/B3 (Campinas-SP)",
+          "ref": "23/12/2026 · Indicador do milho ESALQ/B3 (Campinas-SP)",
           "fontes": [
             "cepea-milho"
           ],
@@ -706,7 +706,7 @@
           "unidade": "R$/lp",
           "porKg": 10.1756,
           "status": "fechado",
-          "ref": "22/12/2026 · Indicador CEPEA/ESALQ da pluma, pagamento em 8 dias",
+          "ref": "23/12/2026 · Indicador CEPEA/ESALQ da pluma, pagamento em 8 dias",
           "fontes": [
             "cepea-algodao"
           ],
@@ -846,19 +846,19 @@
           ]
         },
         "preco": {
-          "valor": 1699.04,
+          "valor": 1737.0,
           "unidade": "R$/sc 60 kg",
-          "porKg": 28.3173,
+          "porKg": 28.95,
           "status": "fechado",
-          "ref": "22/12/2026 · Indicador CEPEA arábica, São Paulo",
+          "ref": "23/12/2026 · Indicador CEPEA arábica, São Paulo",
           "fontes": [
             "cepea-cafe"
           ],
           "metodo": "Preço diário do arábica tipo 6, bebida dura para melhor, posto em São Paulo. O robusta é cotado à parte, posto no Espírito Santo. Lido automaticamente no site do CEPEA.",
           "alt": [
             {
-              "rotulo": "Robusta CEPEA (ES), 22/12/2026",
-              "valor": 825.45,
+              "rotulo": "Robusta CEPEA (ES), 23/12/2026",
+              "valor": 834.29,
               "unidade": "R$/sc 60 kg",
               "status": "fechado"
             }
@@ -953,19 +953,19 @@
           "metodo": "Rendimento médio publicado pelo IBGE (produção ÷ área colhida)."
         },
         "preco": {
-          "valor": 27.0,
+          "valor": 25.54,
           "unidade": "R$/cx 40,8 kg",
-          "porKg": 0.6618,
+          "porKg": 0.626,
           "status": "fechado",
-          "ref": "22/12/2026 · Indicador CEPEA laranja para indústria (SP), a prazo",
+          "ref": "23/12/2026 · Indicador CEPEA laranja para indústria (SP), a prazo",
           "fontes": [
             "cepea-citros"
           ],
           "metodo": "Valor pago ao citricultor pela laranja posta na indústria (pera e tardias), caixa de 40,8 kg, a prazo, média móvel de cinco dias. Lido automaticamente no site do CEPEA.",
           "alt": [
             {
-              "rotulo": "Laranja pera in natura CEPEA, na árvore, 22/12/2026",
-              "valor": 31.43,
+              "rotulo": "Laranja pera in natura CEPEA, na árvore, 23/12/2026",
+              "valor": 30.59,
               "unidade": "R$/cx 40,8 kg",
               "status": "fechado"
             }
@@ -1076,11 +1076,11 @@
           "fontes": [
             "agrolink-cacau"
           ],
-          "metodo": "Cotação de praça por arroba de amêndoa (arroba de 15 kg, padrão do mercado baiano). Em 23/12/2026 as praças da Bahia iam de R$ 240,00 a R$ 340,00, conforme qualidade e local; o Agrolink não audita os preços. Lido automaticamente.",
+          "metodo": "Cotação de praça por arroba de amêndoa (arroba de 15 kg, padrão do mercado baiano). Em 24/12/2026 as praças da Bahia iam de R$ 240,00 a R$ 350,00, conforme qualidade e local; o Agrolink não audita os preços. Lido automaticamente.",
           "alt": [
             {
-              "rotulo": "Camacan-BA, 21/12/2026",
-              "valor": 330.0,
+              "rotulo": "Camacan-BA, 23/12/2026",
+              "valor": 350.0,
               "unidade": "R$/@ 15 kg",
               "status": "fechado"
             },
@@ -1193,14 +1193,14 @@
           "unidade": "R$/cx 27 kg",
           "porKg": 0.787,
           "status": "fechado",
-          "ref": "23/12/2026 · maioria das praças de SP (Agrolink)",
+          "ref": "24/12/2026 · maioria das praças de SP (Agrolink)",
           "fontes": [
             "agrolink-limao"
           ],
-          "metodo": "Cotação de praça da lima ácida tahiti, caixa de 27 kg. Em 23/12/2026, 12 praças informaram preços de R$ 21,25 a R$ 24,55; o valor principal é o preço mais frequente (ou a mediana, se nenhum se repetir). O Agrolink não audita os preços. Lido automaticamente.",
+          "metodo": "Cotação de praça da lima ácida tahiti, caixa de 27 kg. Em 24/12/2026, 12 praças informaram preços de R$ 21,25 a R$ 24,55; o valor principal é o preço mais frequente (ou a mediana, se nenhum se repetir). O Agrolink não audita os preços. Lido automaticamente.",
           "alt": [
             {
-              "rotulo": "Araraquara-SP, 23/12/2026",
+              "rotulo": "Araraquara-SP, 24/12/2026",
               "valor": 24.55,
               "unidade": "R$/cx 27 kg",
               "status": "fechado"
