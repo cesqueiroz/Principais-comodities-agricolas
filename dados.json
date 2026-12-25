@@ -1,10 +1,10 @@
 {
   "versao": 1,
   "titulo": "Principais commodities agrícolas do Brasil — 2026",
-  "atualizado_em": "2026-12-23T23:36:45-03:00",
+  "atualizado_em": "2026-12-24T23:33:57-03:00",
   "atualizado_por": "rotina automática (IBGE, Comex Stat, CEPEA e Agrolink)",
   "automatico": {
-    "ultima_execucao": "2026-12-23T23:36:45-03:00",
+    "ultima_execucao": "2026-12-24T23:33:57-03:00",
     "ibge": {
       "6588": "202611",
       "1613": "2025"
@@ -72,11 +72,11 @@
       "url": "https://www.cepea.org.br/br/indicador/soja.aspx"
     },
     "agrolink-cacau": {
-      "nome": "Agrolink – cacau, arroba, praças da Bahia (24/12/2026)",
+      "nome": "Agrolink – cacau, arroba, praças da Bahia (25/12/2026)",
       "url": "https://www.agrolink.com.br/cotacoes/cacau-1/ba"
     },
     "agrolink-limao": {
-      "nome": "Agrolink – lima ácida tahiti, caixa 27 kg, praças de SP (24/12/2026)",
+      "nome": "Agrolink – lima ácida tahiti, caixa 27 kg, praças de SP (25/12/2026)",
       "url": "https://www.agrolink.com.br/cotacoes/lima-acida-tahiti-cx-27kg"
     },
     "atr": {
@@ -1076,7 +1076,7 @@
           "fontes": [
             "agrolink-cacau"
           ],
-          "metodo": "Cotação de praça por arroba de amêndoa (arroba de 15 kg, padrão do mercado baiano). Em 24/12/2026 as praças da Bahia iam de R$ 240,00 a R$ 350,00, conforme qualidade e local; o Agrolink não audita os preços. Lido automaticamente.",
+          "metodo": "Cotação de praça por arroba de amêndoa (arroba de 15 kg, padrão do mercado baiano). Em 25/12/2026 as praças da Bahia iam de R$ 240,00 a R$ 350,00, conforme qualidade e local; o Agrolink não audita os preços. Lido automaticamente.",
           "alt": [
             {
               "rotulo": "Camacan-BA, 23/12/2026",
@@ -1193,14 +1193,14 @@
           "unidade": "R$/cx 27 kg",
           "porKg": 0.787,
           "status": "fechado",
-          "ref": "24/12/2026 · maioria das praças de SP (Agrolink)",
+          "ref": "25/12/2026 · maioria das praças de SP (Agrolink)",
           "fontes": [
             "agrolink-limao"
           ],
-          "metodo": "Cotação de praça da lima ácida tahiti, caixa de 27 kg. Em 24/12/2026, 12 praças informaram preços de R$ 21,25 a R$ 24,55; o valor principal é o preço mais frequente (ou a mediana, se nenhum se repetir). O Agrolink não audita os preços. Lido automaticamente.",
+          "metodo": "Cotação de praça da lima ácida tahiti, caixa de 27 kg. Em 25/12/2026, 12 praças informaram preços de R$ 21,25 a R$ 24,55; o valor principal é o preço mais frequente (ou a mediana, se nenhum se repetir). O Agrolink não audita os preços. Lido automaticamente.",
           "alt": [
             {
-              "rotulo": "Araraquara-SP, 24/12/2026",
+              "rotulo": "Araraquara-SP, 25/12/2026",
               "valor": 24.55,
               "unidade": "R$/cx 27 kg",
               "status": "fechado"
